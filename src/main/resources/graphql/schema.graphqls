@@ -1,0 +1,33 @@
+type Query {
+    users(first: Int!, after: String): UserConnection!
+}
+
+type User {
+    id: ID!
+    name: String!
+
+    # Relay-ish nested connection too (optional)
+    posts(first: Int = 20): [Post!]!
+}
+
+type Post {
+    id: ID!
+    userId: ID!
+    title: String!
+}
+
+# Relay-style connection
+type UserConnection {
+    edges: [UserEdge!]!
+    pageInfo: PageInfo!
+}
+
+type UserEdge {
+    cursor: String!
+    node: User!
+}
+
+type PageInfo {
+    hasNextPage: Boolean!
+    endCursor: String
+}
